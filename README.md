@@ -27,7 +27,8 @@ bash data/download.sh
 | Models | seasonal-naive baseline (value 24h ago), RandomForest, XGBoost. `StandardScaler` fit on train only | `src/train.py` |
 | Detection | σ = std of calibration residuals; 4σ/5σ/6σ → caution/warning/danger; RF ∩ XGB ensemble | `src/detect.py` |
 | Evaluation | point-level precision/recall/F1 + window-level detection and false-alarm hours | `src/evaluate.py` |
-| Serving | FastAPI `/predict` + Dockerfile | `app/main.py` |
+| Monitoring | residual drift check, guarded recalibration, versioned model registry | `src/{drift,monitor,registry}.py` |
+| Serving | FastAPI `/predict`, `/versions` (serves latest registry version) + Dockerfile | `app/main.py` |
 
 **Why no lags 1–3?** The ACF shows the series is extremely autocorrelated at short lags
 (`notebooks/01_eda.ipynb`). A model given the last hour mostly copies it, so the
@@ -78,6 +79,7 @@ pip install -r requirements.txt
 bash data/download.sh
 python -m src.train      # trains, writes results/metrics.json
 python -m src.plot       # writes results/test_alarms.png
+python -m src.monitor    # drift monitoring + recalibration
 pytest -q
 uvicorn app.main:app     # API at http://localhost:8000/docs
 # or: docker build -t ts-anomaly . && docker run -p 8000:8000 ts-anomaly
@@ -85,7 +87,7 @@ uvicorn app.main:app     # API at http://localhost:8000/docs
 
 ## Structure
 ```
-data/download.sh   src/{data,features,train,detect,evaluate,plot}.py
+data/download.sh   src/{data,features,train,detect,evaluate,plot,drift,monitor,registry}.py
 app/main.py        tests/test_core.py        notebooks/01_eda, 02_modeling
 results/           Dockerfile                requirements.txt
 ```

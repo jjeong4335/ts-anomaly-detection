@@ -17,6 +17,7 @@ from src.data import load_series, load_windows, label_points
 from src.detect import sigma_levels, ensemble_and
 from src.evaluate import point_metrics, window_metrics
 from src.features import make_features, FEATURES
+from src import registry
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
@@ -51,7 +52,8 @@ def main():
     for name, m in models.items():
         m.fit(X["train"], train["value"])
         preds[name] = {"calib": m.predict(X["calib"]), "test": m.predict(X["test"])}
-    joblib.dump({"scaler": scaler, **models}, MODELS / "models.joblib")
+    bundle = {"scaler": scaler, **models}
+    joblib.dump(bundle, MODELS / "models.joblib")
 
     windows = load_windows()
     y_test = label_points(test.index, windows).values
@@ -72,6 +74,12 @@ def main():
                 **{m: round(v, 3) for m, v in point_metrics(y_test, flagged).items()},
                 **window_metrics(test.index, flagged, windows)}
         levels[name] = sigma_levels(resid, sigma)
+
+    sigmas = {n: float(np.std(calib["value"].values - preds[n]["calib"])) for n in ("rf", "xgb")}
+    registry.reset()
+    v = registry.save_version(bundle, sigmas, reason="initial training",
+                              extra={"train": TRAIN, "calib": CALIB})
+    print(f"registered {v}")
 
     both = ensemble_and(levels["rf"], levels["xgb"])
     report["detection"]["rf_and_xgb@4sigma"] = {

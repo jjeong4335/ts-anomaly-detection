@@ -32,3 +32,22 @@ def test_window_metrics():
     flagged = [0, 0, 1, 0, 0, 0, 0, 0, 1, 0]
     w = [(idx[1], idx[3])]
     assert window_metrics(idx, flagged, w) == {"windows_detected": "1/1", "false_alarm_hours": 1}
+
+
+def test_drift_check_flags_shift_not_noise():
+    from src.drift import check
+    rng = np.random.default_rng(0)
+    ref = rng.normal(0, 1, 500)
+    assert not check(ref, rng.normal(0, 1, 168)).drift
+    assert check(ref, rng.normal(2, 1, 168)).drift      # bias
+    assert check(ref, rng.normal(0, 2.5, 168)).drift    # spread
+
+
+def test_registry_versions(tmp_path, monkeypatch):
+    from src import registry
+    monkeypatch.setattr(registry, "ROOT", tmp_path)
+    v1 = registry.save_version({"m": 1}, {"xgb": 1.0}, reason="init")
+    v2 = registry.save_version({"m": 1}, {"xgb": 2.0}, reason="recal", parent=v1)
+    _, meta = registry.load()
+    assert (v1, v2) == ("v001", "v002") and meta["parent"] == "v001"
+    assert meta["sigma"]["xgb"] == 2.0 and len(registry.history()) == 2

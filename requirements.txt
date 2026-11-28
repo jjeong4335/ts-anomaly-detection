@@ -4,6 +4,7 @@ scikit-learn
 xgboost
 matplotlib
 joblib
+scipy
 fastapi
 uvicorn
 pytest
