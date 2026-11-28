@@ -1,0 +1,114 @@
+{
+  "forecast": {
+    "baseline": {
+      "calib_MAE": 6.991,
+      "calib_RMSE": 9.223
+    },
+    "rf": {
+      "calib_MAE": 5.486,
+      "calib_RMSE": 7.763
+    },
+    "xgb": {
+      "calib_MAE": 5.478,
+      "calib_RMSE": 7.772
+    }
+  },
+  "detection": {
+    "baseline@3sigma": {
+      "precision": 0.341,
+      "recall": 0.295,
+      "f1": 0.316,
+      "windows_detected": "1/2",
+      "false_alarm_hours": 54
+    },
+    "baseline@4sigma": {
+      "precision": 0.345,
+      "recall": 0.211,
+      "f1": 0.261,
+      "windows_detected": "1/2",
+      "false_alarm_hours": 38
+    },
+    "baseline@5sigma": {
+      "precision": 0.37,
+      "recall": 0.179,
+      "f1": 0.241,
+      "windows_detected": "1/2",
+      "false_alarm_hours": 29
+    },
+    "baseline@6sigma": {
+      "precision": 0.087,
+      "recall": 0.021,
+      "f1": 0.034,
+      "windows_detected": "1/2",
+      "false_alarm_hours": 21
+    },
+    "rf@3sigma": {
+      "precision": 0.522,
+      "recall": 0.874,
+      "f1": 0.654,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 76
+    },
+    "rf@4sigma": {
+      "precision": 0.584,
+      "recall": 0.695,
+      "f1": 0.635,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 47
+    },
+    "rf@5sigma": {
+      "precision": 0.688,
+      "recall": 0.558,
+      "f1": 0.616,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 24
+    },
+    "rf@6sigma": {
+      "precision": 0.8,
+      "recall": 0.463,
+      "f1": 0.587,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 11
+    },
+    "xgb@3sigma": {
+      "precision": 0.565,
+      "recall": 0.916,
+      "f1": 0.699,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 67
+    },
+    "xgb@4sigma": {
+      "precision": 0.626,
+      "recall": 0.705,
+      "f1": 0.663,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 40
+    },
+    "xgb@5sigma": {
+      "precision": 0.685,
+      "recall": 0.526,
+      "f1": 0.595,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 23
+    },
+    "xgb@6sigma": {
+      "precision": 0.843,
+      "recall": 0.453,
+      "f1": 0.589,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 8
+    },
+    "rf_and_xgb@4sigma": {
+      "precision": 0.625,
+      "recall": 0.684,
+      "f1": 0.653,
+      "windows_detected": "2/2",
+      "false_alarm_hours": 39
+    }
+  },
+  "alarm_counts_rf_and_xgb": {
+    "caution": 32,
+    "warning": 22,
+    "danger": 50
+  }
+}
